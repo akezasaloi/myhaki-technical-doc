@@ -14,9 +14,7 @@ export default function Header() {
     if (e) e.preventDefault()
     const q = localQuery.trim()
     if (!q) return
-    // navigate to /search?q=...
     router.push(`/search?q=${encodeURIComponent(q)}`)
-    // keep the input (optional: clear)
   }
 
   return (
@@ -30,7 +28,6 @@ export default function Header() {
 
             <div className="hidden sm:block">
               <p className="text-sm font-semibold text-gray-900 leading-none">MyHaki Docs</p>
-              <p className="text-xs text-gray-500">Technical Documentation</p>
             </div>
           </div>
 

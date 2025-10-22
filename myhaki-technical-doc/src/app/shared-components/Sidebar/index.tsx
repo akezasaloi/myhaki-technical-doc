@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSidebar } from '@/app/context/SidebarContext'
 
-/* icons (wrapped) */
 import { FaEye, FaReact, FaAndroid, FaSearch } from 'react-icons/fa'
 import { TiHome } from 'react-icons/ti'
 import { HiServerStack } from 'react-icons/hi2'
@@ -62,7 +61,7 @@ export default function Sidebar() {
     <aside className={`${containerWidth} transition-all duration-200 ease-in-out bg-white border-r border-gray-200 h-screen sticky top-0 flex flex-col`} aria-expanded={!collapsed}>
       <div className="p-3 flex-0">
         <div className="flex items-center gap-2">
-          {/* Logo area */}
+       
           <div className={`rounded-lg flex items-center justify-center overflow-hidden transition-all duration-200 ${collapsed ? 'w-9 h-9' : 'w-10 h-10'}`}>
             <Image src="/images/myhaki-red-logo.png" alt="MyHaki" width={logoSize} height={logoSize} className="object-contain" />
           </div>
@@ -70,7 +69,6 @@ export default function Sidebar() {
           {/* Title (hidden when collapsed) */}
           <div className={`${showLabels ? 'block' : 'hidden'} flex-1`}>
             <h1 className="text-lg font-semibold text-gray-900">MyHaki Docs</h1>
-            <p className="text-sm text-gray-500">Technical Documentation</p>
           </div>
 
           {/* Controls: notifications + collapse toggle */}

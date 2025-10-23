@@ -23,15 +23,15 @@ const sections: { heading: string; items: NavItem[] }[] = [
   {
     heading: 'Getting started',
     items: [
-      { title: 'Overview', href: '/overview', icon: <span className="w-5 h-5 flex items-center justify-center text-[#621616]"><FaEye size={18} /></span> },
+      { title: 'Overview', href: '/components/Overview', icon: <span className="w-5 h-5 flex items-center justify-center text-[#621616]"><FaEye size={18} /></span> },
       { title: 'Home', href: '/', icon: <span className="w-5 h-5 flex items-center justify-center text-[#621616]"><TiHome size={18} /></span> },
     ],
   },
   {
     heading: 'Frontend development',
     items: [
-      { title: 'Dashboard (Next.js)', href: '/dashboard', icon: <span className="w-5 h-5 flex items-center justify-center text-[#A87352]"><FaReact size={18} /></span> },
-      { title: 'Mobile App (Kotlin)', href: '/mobile', icon: <span className="w-5 h-5 flex items-center justify-center text-[#A87352]"><FaAndroid size={18} /></span> },
+      { title: 'Dashboard (Next.js)', href: '/frontend/Dashboard', icon: <span className="w-5 h-5 flex items-center justify-center text-[#A87352]"><FaReact size={18} /></span> },
+      { title: 'Mobile App (Kotlin)', href: '/frontend/Mobile', icon: <span className="w-5 h-5 flex items-center justify-center text-[#A87352]"><FaAndroid size={18} /></span> },
     ],
   },
   {
@@ -54,7 +54,7 @@ export default function Sidebar() {
   const { collapsed, toggle } = useSidebar()
 
   const containerWidth = collapsed ? 'w-20 min-w-[5rem]' : 'w-72 min-w-[18rem]'
-  const logoSize = collapsed ? 28 : 40
+  const logoSize = collapsed ? 20 : 28
   const showLabels = !collapsed
 
   return (

@@ -15,7 +15,7 @@ export default function Page() {
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Django Framework Card */}
+    
             <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 h-full text-left">
                 <div className="flex items-center mb-6">
                     <div className="w-14 h-14 p-3 rounded-xl flex items-center justify-center bg-green-100">
@@ -45,7 +45,7 @@ export default function Page() {
                 </ul>
             </div>
 
-            {/* FastAPI Service Card */}
+    
             <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 h-full text-left">
                 <div className="flex items-center mb-6">
                     <div className="w-14 h-14 p-3 rounded-xl flex items-center justify-center bg-purple-100">
@@ -76,10 +76,7 @@ export default function Page() {
             </div>
         </div>
     </div>
-{/* </section> */}
 
-{/* Placeholder for the "Entity Relationship Diagram" Image */}
-{/* You mentioned you will place this as an image. This is where it would logically go. */}
 <section className="py-16 bg-white">
     <div className="max-w-5xl mx-auto px-6 md:px-16 text-center">
         <h2 className="text-3xl font-bold text-gray-900 mb-8">
@@ -89,8 +86,8 @@ export default function Page() {
              <Image
                 src="/images/erd.png" 
                 alt="Entity Relationship Diagram"
-                width={1200} // Adjust based on your image dimensions
-                height={600} // Adjust based on your image dimensions
+                width={1200} 
+                height={600} 
                 className="w-full h-auto object-contain"
             />
         </div>
@@ -115,7 +112,6 @@ export default function Page() {
                 </p>
             </div>
 
-            {/* Relationships */}
             <div className="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
                 <div className="w-12 h-12 p-3 rounded-full flex items-center justify-center bg-green-100 mb-4">
                     <Link size={24} className="text-green-600" />
@@ -128,7 +124,6 @@ export default function Page() {
                 </p>
             </div>
 
-            {/* Rewards */}
             <div className="flex flex-col items-center p-6 bg-white rounded-xl shadow-sm border border-gray-100">
                 <div className="w-12 h-12 p-3 rounded-full flex items-center justify-center bg-purple-100 mb-4">
                     <Award size={24} className="text-purple-600" />
@@ -150,57 +145,51 @@ export default function Page() {
             Setup Instructions
         </h2>
         
-        {/* Cards Grid: Side-by-side on large screens, stacked on small */}
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
-            {/* Django Setup Card */}
+        
             <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100 h-full text-left">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">
                     Django Setup
                 </h3>
-                {/* Code Block */}
+    
                 <pre className="p-4 rounded-lg bg-gray-800 text-sm overflow-x-auto font-mono">
                     <code className="text-green-400">
-                        {/* Clone repository */}
+                    
                         <span className="text-gray-400"># Clone repository</span><br />
                         <span className="text-white">git clone https://github.com/myhaki/backend.git</span><br /><br />
                         
-                        {/* Install dependencies */}
+                     
                         <span className="text-gray-400"># Install dependencies</span><br />
                         <span className="text-white">pip install -r requirements.txt</span><br /><br />
                         
-                        {/* Database setup */}
+                    
                         <span className="text-gray-400"># Database setup</span><br />
                         <span className="text-white">python manage.py migrate</span><br /><br />
-                        
-                        {/* Run server */}
+                
                         <span className="text-gray-400"># Run server</span><br />
                         <span className="text-white">python manage.py runserver</span>
                     </code>
                 </pre>
             </div>
 
-            {/* FastAPI Setup Card */}
             <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100 h-full text-left">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">
                     FastAPI Setup
                 </h3>
-                {/* Code Block */}
+            
                 <pre className="p-4 rounded-lg bg-gray-800 text-sm overflow-x-auto font-mono">
                     <code className="text-green-400">
-                        {/* Navigate to AI service */}
+                    
                         <span className="text-gray-400"># Navigate to AI service</span><br />
                         <span className="text-white">cd ai_service</span><br /><br />
-                        
-                        {/* Install ML dependencies */}
+                  
                         <span className="text-gray-400"># Install ML dependencies</span><br />
                         <span className="text-white">pip install -r requirements.txt</span><br /><br />
-                        
-                        {/* Download models */}
+                    
                         <span className="text-gray-400"># Download models</span><br />
                         <span className="text-white">python download_models.py</span><br /><br />
-                        
-                        {/* Start FastAPI */}
+                   
                         <span className="text-gray-400"># Start FastAPI</span><br />
                         <span className="text-white">uvicorn main:app --reload</span>
                     </code>
@@ -208,6 +197,69 @@ export default function Page() {
             </div>
         </div>
     </div>
+    <div className="max-w-4xl mx-auto px-6 py-8 bg-white">
+
+      <h2 className="text-xl font-semibold text-[#86443a] mb-6">External API Integrations</h2>
+      <ul className="space-y-3 text-gray-800">
+        <li className="flex items-start">
+          <span className="inline-block w-1.5 h-1.5 bg-[#86443a] rounded-full mt-2 mr-3 flex-shrink-0"></span>
+          <strong>TranslatePlus:</strong> API for language translation (Kiswahili to English)
+        </li>
+        <li className="flex items-start">
+          <span className="inline-block w-1.5 h-1.5 bg-[#86443a] rounded-full mt-2 mr-3 flex-shrink-0"></span>
+          <strong>LocationIQ:</strong> API for geocoding police station names to latitude/longitude
+        </li>
+        <li className="flex items-start">
+          <span className="inline-block w-1.5 h-1.5 bg-[#86443a] rounded-full mt-2 mr-3 flex-shrink-0"></span>
+          <strong>Agentic AI:</strong> Python microservice using Google ADK/Gemini for case classification and prioritization
+        </li>
+        <li className="flex items-start">
+          <span className="inline-block w-1.5 h-1.5 bg-[#86443a] rounded-full mt-2 mr-3 flex-shrink-0"></span>
+          <strong>Celery + Redis:</strong> Automated case assignment based on proximity and lawyer expertise
+        </li>
+      </ul>
+    </div>
+    <div className="max-w-4xl mx-auto px-6 py-8 bg-white">
+
+      <h2 className="text-xl font-semibold text-[#86443a] mb-6">References & Further Reading</h2>
+
+      <ul className="space-y-3">
+        <li>
+          <a href="https://rapidapi.com/nextbaseapp/api/translate-plus1" className="text-blue-600 hover:text-blue-800 underline">
+            TranslatePlus API Docs
+          </a>
+        </li>
+        <li>
+          <a href="https://locationiq.com/docs" className="text-blue-600 hover:text-blue-800 underline">
+            LocationIQ API
+          </a>
+        </li>
+        <li>
+          <a href="https://ai.google.dev/gemini" className="text-blue-600 hover:text-blue-800 underline">
+            Gemini (Google AI) Docs
+          </a>
+        </li>
+        <li>
+          <a href="https://docs.celeryproject.org/en/stable/" className="text-blue-600 hover:text-blue-800 underline">
+            Celery & Redis Docs
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/pgvector/pgvector" className="text-blue-600 hover:text-blue-800 underline">
+            pgvector for PostgreSQL
+          </a>
+        </li>
+        <li>
+          <a href="https://www.djangoproject.com/" className="text-blue-600 hover:text-blue-800 underline">
+            MyHaki API Reference
+          </a>
+        </li>
+      </ul>
+
+      {/* Bottom Divider */}
+      <hr className="border-t border-gray-200 mt-8" />
+    </div>
+    
 </section>
 </section>
   )

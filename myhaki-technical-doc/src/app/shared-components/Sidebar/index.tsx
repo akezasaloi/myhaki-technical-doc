@@ -66,12 +66,10 @@ export default function Sidebar() {
             <Image src="/images/myhaki-red-logo.png" alt="MyHaki" width={logoSize} height={logoSize} className="object-contain" />
           </div>
 
-          {/* Title (hidden when collapsed) */}
           <div className={`${showLabels ? 'block' : 'hidden'} flex-1`}>
             <h1 className="text-lg font-semibold text-gray-900">MyHaki Docs</h1>
           </div>
 
-          {/* Controls: notifications + collapse toggle */}
           <div className="ml-auto flex items-center gap-1">
             <button aria-label="notifications" className={`p-1 rounded-md hover:bg-gray-50 ${collapsed ? 'hidden' : 'inline-flex'}`}>
               <IoNotifications size={18} />
@@ -88,7 +86,6 @@ export default function Sidebar() {
           </div>
         </div>
 
-        {/* Search (visible only when sidebar is expanded) */}
         {!collapsed && (
           <div className="mt-3">
             <label htmlFor="doc-search" className="sr-only">Search documentation</label>
@@ -97,7 +94,6 @@ export default function Sidebar() {
                 <FaSearch size={16} />
               </div>
 
-              {/* This input navigates to /search?q= on Enter to search page content */}
               <input
                 id="doc-search"
                 onKeyDown={(e) => {
@@ -123,7 +119,6 @@ export default function Sidebar() {
         )}
       </div>
 
-      {/* Navigation */}
       <nav className="mt-4 flex-1 overflow-auto" aria-label="Sidebar">
         <div className="px-2">
           {sections.map((section) => (

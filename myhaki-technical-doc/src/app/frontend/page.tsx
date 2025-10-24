@@ -4,9 +4,7 @@ import {
     ChevronLeft, ChevronRight 
 } from 'lucide-react';
 
-// --- Feature Icon Mapping and Card Component ---
 
-// Icon mapping for the "Why MyHaki?" cards
 const featureIconMap = {
     'Agentic AI Case Filtration': { Icon: Lightbulb, color: 'text-purple-600', bg: 'bg-purple-100' },
     'Geolocation Matching': { Icon: MapPin, color: 'text-blue-600', bg: 'bg-blue-100' },
@@ -22,7 +20,6 @@ interface MyHakiCardProps {
 }
 
 const MyHakiCard: React.FC<MyHakiCardProps> = ({ title, description }) => {
-    // Safely get icon and color info using the map
     const featureKey = title as keyof typeof featureIconMap;
     const { Icon, color, bg } = featureIconMap[featureKey] || { Icon: Code, color: 'text-gray-600', bg: 'bg-gray-100' };
 
@@ -37,25 +34,19 @@ const MyHakiCard: React.FC<MyHakiCardProps> = ({ title, description }) => {
     );
 };
 
-// --- Main Page Component ---
 
 export default function MyHakiIntroSection() {
-    // Note: The carousel functionality (changing slides) typically requires client-side JavaScript 
-    // and state management, which is omitted here for a simple static component.
-    // The structure mirrors the HTML/Tailwind styling you requested.
+
 
     return (
         <section id="myhaki-intro" className="flex flex-col bg-white text-gray-900">
-            {/* Carousel/Hero Section */}
             <div className="bg-gradient-to-b from-[#5b2015] to-[#8a3a25] text-white py-20 px-6">
                 <div className="max-w-4xl mx-auto text-center">
                     <h1 className="text-4xl md:text-5xl font-extrabold mb-8">
                         Welcome to MyHaki
                     </h1>
-                    {/* Carousel Container */}
                     <div className="relative overflow-hidden rounded-xl shadow-2xl bg-gray-900/40 p-6 h-96 flex items-center justify-center">
                         
-                        {/* Slide 1 - Active */}
                         <div className="carousel-slide active transition-opacity duration-700 text-center flex flex-col items-center justify-center">
                             <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                                 <Scale size={36} className="text-white"/>
@@ -63,14 +54,6 @@ export default function MyHakiIntroSection() {
                             <h2 className="text-3xl font-bold mb-2">Justice. Integrity. Accessibility.</h2>
                             <p className="text-lg text-gray-300">A legal aid provision system for underserved pretrial detainees</p>
                         </div>
-
-                        {/* Slide 2 (Inactive) - Placeholder for LSK Dashboard */}
-                        {/* In a functional carousel, this would be conditionally rendered */}
-
-                        {/* Slide 3 (Inactive) - Placeholder for Applicant Onboarding */}
-                        {/* In a functional carousel, this would be conditionally rendered */}
-
-                        {/* Carousel Dots */}
                         <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
                             <span className="w-2 h-2 rounded-full bg-white opacity-100 transition-opacity" data-slide="0"></span>
                             <span className="w-2 h-2 rounded-full bg-white opacity-50 transition-opacity hover:opacity-100" data-slide="1"></span>
@@ -78,7 +61,6 @@ export default function MyHakiIntroSection() {
                         </div>
                     </div>
 
-                    {/* Button Container */}
                     <div className="flex justify-center gap-4 mt-12">
                         <a 
                             href="https://my-haki-informational-website.vercel.app/" 
@@ -96,7 +78,6 @@ export default function MyHakiIntroSection() {
                 </div>
             </div>
             
-            {/* Mission Statement Section */}
             <div className="py-12 px-6 border-b border-gray-100">
                 <div className="max-w-4xl mx-auto text-center text-xl leading-relaxed text-[#683929]">
                     <strong>MyHaki</strong> is an AI-driven case management system,
@@ -105,7 +86,6 @@ export default function MyHakiIntroSection() {
                 </div>
             </div>
 
-            {/* Why MyHaki? Feature Cards */}
             <div className="py-16 px-6 md:px-16 bg-gray-50 border-b border-gray-100">
                 <div className="max-w-6xl mx-auto">
                     <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center">

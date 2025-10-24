@@ -1,129 +1,135 @@
-import React from 'react';
-import {
-  Scale, Smartphone, LayoutDashboard, Shield, Code, Lightbulb, MapPin,
-  ChevronLeft, ChevronRight
-} from 'lucide-react';
+"use client";
+import React, { useState, useEffect } from 'react';
+import { ExternalLink, ChevronRight } from 'lucide-react';
 
 
-const featureIconMap = {
-  'Agentic AI Case Filtration': { Icon: Lightbulb, color: 'text-purple-600', bg: 'bg-purple-100' },
-  'Geolocation Matching': { Icon: MapPin, color: 'text-blue-600', bg: 'bg-blue-100' },
-  'Secure Android App for Lawyers & Applicants': { Icon: Smartphone, color: 'text-green-600', bg: 'bg-green-100' },
-  'LSK Oversight Dashboard': { Icon: LayoutDashboard, color: 'text-orange-600', bg: 'bg-orange-100' },
-  'Compliance & Data Protection': { Icon: Shield, color: 'text-red-600', bg: 'bg-red-100' },
-  'API-First Architecture': { Icon: Code, color: 'text-gray-600', bg: 'bg-gray-100' },
-};
 
-interface MyHakiCardProps {
-  title: string;
-  description: string;
-}
 
-const MyHakiCard: React.FC<MyHakiCardProps> = ({ title, description }) => {
-  const featureKey = title as keyof typeof featureIconMap;
-  const { Icon, color, bg } = featureIconMap[featureKey] || { Icon: Code, color: 'text-gray-600', bg: 'bg-gray-100' };
+const slidesData = [
+  {
+    title: "Justice. Integrity. Accessibility.",
+    text: "A legal aid provision system for underserved pretrial detainees",
+    imgAlt: "MyHaki Logo",
+    imgUrl: "/images/myhaki-red-logo.png",
+    isLogo: true,
+  },
+  {
+    title: "Empowering LSK Case Management. Pro Bono Tracking. Analytics.",
+    imgAlt: "LSK Dashboard (Deployment Diagram)",
+    imgUrl: "/images/deployment-diagram.png",
+    isLogo: false,
+  },
+  {
+    title: "Accessible Onboarding for All",
+    imgAlt: "Applicant Onboarding (First Pages)",
+    imgUrl: "/images/applicant-signup.png",
+    isLogo: false,
+  },
+];
 
-  return (
-    <div className="flex flex-col p-6 bg-white rounded-xl shadow-md border border-gray-100 h-full">
-      <div className={`w-10 h-10 p-2 rounded-lg flex items-center justify-center mb-3 ${bg}`}>
-        <Icon size={20} className={color} />
-      </div>
-      <h3 className="text-lg font-semibold mb-1 text-gray-900">{title}</h3>
-      <p className="text-gray-600 text-sm">{description}</p>
+
+const App = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const totalSlides = slidesData.length;
+
+ 
+  // @ts-ignore
+  const handleImageError = (event) => {
+    event.currentTarget.onerror = null;
+    event.currentTarget.src = "https://placehold.co/100x100/CCCCCC/000000?text=IMG+ERROR";
+  };
+
+  // @ts-ignore
+  const goToSlide = (index) => {
+    setCurrentSlide(index);
+  };
+
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prevSlide) => (prevSlide + 1) % totalSlides);
+    }, 5000); 
+
+    return () => clearInterval(interval);
+  }, [totalSlides]);
+
+//   @ts-ignore
+  const CarouselSlide = ({ slide, index }) => (
+    <div
+      className={`absolute inset-0 transition-opacity duration-700 ease-in-out p-6 md:p-10 flex flex-col items-center justify-center text-center ${
+        index === currentSlide ? 'opacity-100 z-10' : 'opacity-0 z-0'
+      }`}
+      aria-hidden={index !== currentSlide}
+    >
+      <img
+        src={slide.imgUrl}
+        alt={slide.imgAlt}
+        className={`mb-16 rounded-lg -mt-12 shadow-lg transition-transform duration-700 ease-in-out object-contain ${
+          slide.isLogo ? 'w-54 h-54 md:w-72 md:h-82' : 'w-full  max-w-sm md:max-w-xl h-[400px]'
+        } ${index === currentSlide ? 'scale-100' : 'scale-90'}`}
+        style={{ objectFit: 'contain' }}
+        onError={handleImageError}
+      />
+      <h2 className=" md:text-2xl -mt-15 font-extrabold text-gray-800 mb-2  tracking-tight">
+        {slide.title}
+      </h2>
+      <p className="text-[10px] md:text-lg text-gray-600 max-w-lg">
+        {slide.text}
+      </p>
     </div>
   );
-};
-
-
-export default function Page() {
-
 
   return (
-    <section id="myhaki-intro" className="flex flex-col bg-white text-gray-900">
-      <div className="bg-gradient-to-b from-[#5b2015] to-[#8a3a25] text-white py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold mb-8">
-            Welcome to MyHaki
-          </h1>
-          <div className="relative overflow-hidden rounded-xl shadow-2xl bg-gray-900/40 p-6 h-96 flex items-center justify-center">
+    <>
+      <style dangerouslySetInnerHTML={{ __html: `:root { --color-myhaki-brown: #683929; }` }} />
+      <div className="min-h-screen  bg-gray-50 flex flex-col items-center p-4 md:p-8 font-sans">
+        <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 mt-4 text-center">
+          Welcome to MyHaki
+        </h2>
 
-            <div className="carousel-slide active transition-opacity duration-700 text-center flex flex-col items-center justify-center">
-              <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Scale size={36} className="text-white" />
-              </div>
-              <h2 className="text-3xl font-bold mb-2">Justice. Integrity. Accessibility.</h2>
-              <p className="text-lg text-gray-300">A legal aid provision system for underserved pretrial detainees</p>
-            </div>
+        <div
+          id="myhaki-hero-slideshow"
+          className="relative w-full max-w-3xl h-136 md:h-[480px] bg-white rounded-2xl shadow-2xl overflow-hidden mb-12 border-4 border-gray-100"
+        >
+          {slidesData.map((slide, index) => (
+            <CarouselSlide key={index} slide={slide} index={index} />
+          ))}
 
-
-            <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2">
-              <span className="w-2 h-2 rounded-full bg-white opacity-100 transition-opacity" data-slide="0"></span>
-              <span className="w-2 h-2 rounded-full bg-white opacity-50 transition-opacity hover:opacity-100" data-slide="1"></span>
-              <span className="w-2 h-2 rounded-full bg-white opacity-50 transition-opacity hover:opacity-100" data-slide="2"></span>
-            </div>
-          </div>
-
-          <div className="flex justify-center gap-4 mt-12">
-            <a
-              href="https://my-haki-informational-website.vercel.app/"
-              className="bg-white text-[#5b2015] hover:bg-gray-100 font-medium px-6 py-3 rounded-lg transition shadow-md"
-            >
-              Informational Website
-            </a>
-            <a
-              href="/"
-              className="border border-white text-white hover:bg-white hover:text-[#5b2015] font-medium px-6 py-3 rounded-lg transition shadow-md"
-            >
-              See what's next
-            </a>
+          <div className="absolute bottom-4 left-0 right-0 z-20 flex justify-center space-x-2">
+            {slidesData.map((_, index) => (
+              <span
+                key={index}
+                className={`carousel-dot w-3 h-3 rounded-full cursor-pointer transition-all duration-300 ${
+                  index === currentSlide
+                    ? 'bg-myhaki-brown-500 scale-125 ring-2 ring-white shadow-md'
+                    : 'bg-gray-300 hover:bg-gray-400'
+                }`}
+                style={{ backgroundColor: index === currentSlide ? 'var(--color-myhaki-brown)' : undefined }}
+                onClick={() => goToSlide(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                role="button"
+              ></span>
+            ))}
           </div>
         </div>
-      </div>
-
-      <div className="py-12 px-6 border-b border-gray-100">
-        <div className="max-w-4xl mx-auto text-center text-xl leading-relaxed text-[#683929]">
-          <strong>MyHaki</strong> is an AI-driven case management system,
-          connecting lawyers with underserved pretrial detainees, streamlining access to legal aid and
-          enabling the Law Society of Kenya to monitor case progress and incentivize lawyers through rewards thereby enhancing access to justice.
+        <div className="text-center px-4 max-w-3xl">
+          <strong
+            className="block text-xl md:text-1xl leading-relaxed"
+            style={{ color: 'var(--color-myhaki-brown)' }}
+          >
+            MyHaki is an AI-driven case management system,
+            <br className="hidden sm:block" />
+            connecting lawyers with underserved pretrial detainees, streamlining access to legal aid and
+            <br className="hidden sm:block" />
+            enabling the Law Society of Kenya to monitor case progress and incentivize lawyers through rewards thereby enhancing access to justice.
+          </strong>
         </div>
       </div>
-
-      <div className="py-16 px-6 md:px-16 bg-gray-50 border-b border-gray-100">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-gray-900 mb-10 text-center">
-            Why MyHaki?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <MyHakiCard
-              title="Agentic AI Case Filtration"
-              description="Classifies, and prioritizes cases (civil/criminal, urgency) for fair assignment."
-            />
-            <MyHakiCard
-              title="Geolocation Matching"
-              description="Assigns lawyers based on proximity using LocationIQ and the Haversine formula."
-            />
-            <MyHakiCard
-              title="Secure Android App for Lawyers & Applicants"
-              description="Mobile-first onboarding, case tracking, CPD points tracking, and case dashboards."
-            />
-            <MyHakiCard
-              title="LSK Oversight Dashboard"
-              description="Next.js-powered web interface for admin, compliance, analytics, and reporting."
-            />
-            <MyHakiCard
-              title="Compliance & Data Protection"
-              description="Built on Legal Aid Act 2016 and Kenya Data Protection Act, with encrypted storage and audit trails."
-            />
-            <MyHakiCard
-              title="API-First Architecture"
-              description="All features accessible via robust REST APIs (see API Reference)."
-            />
-          </div>
-        </div>
-      </div>
-    </section>
+    </>
   );
-}
+};
+
+export default App;
 
 
 
@@ -131,81 +137,3 @@ export default function Page() {
 
 
 
-
-
-
-
-// 'use client';
-
-// export default function BackendOverviewPage() {
-//   return (
-//     <div className="min-h-screen bg-white text-[#2b2b2b] px-6 md:px-20 py-16">
-//       <div className="grid md:grid-cols-2 gap-10 items-start">
-//         <div>
-//           <h2 className="text-2xl font-semibold mb-4">Product Description</h2>
-//           <p className="text-gray-700 mb-4 leading-relaxed">
-//             MyHaki is a digitized legal aid platform designed to streamline access 
-//             to free legal aid for pretrial detainees in Kenya. The platform 
-//             facilitates case submission, AI-assisted filtration and assignment, 
-//             secure communication, case tracking, and rewards for pro bono 
-//             services via CPD points.
-//           </p>
-//           <p className="text-gray-700 leading-relaxed">
-//             The system addresses systemic barriers in Kenya's legal aid framework, 
-//             promotes transparency, reduces prolonged detentions, and ensures 
-//             compliance with laws like the Legal Aid Act 2016 and Data Protection Act 2019.
-//           </p>
-//         </div>
-
-//         <div className="bg-gray-50 border border-gray-100 rounded-2xl shadow-sm p-6">
-//           <h3 className="text-xl font-semibold mb-4">Key Stakeholders</h3>
-//           <ul className="space-y-4">
-//             <li className="flex items-start gap-3">
-//               <span className="text-[#8a3a25] text-xl">👤</span>
-//               <div>
-//                 <p className="font-semibold text-[#4a1f12]">Applicants</p>
-//                 <p className="text-gray-600 text-sm">
-//                   Friends/family applying on behalf of detained individuals
-//                 </p>
-//               </div>
-//             </li>
-//             <li className="flex items-start gap-3">
-//               <span className="text-[#8a3a25] text-xl">⚖️</span>
-//               <div>
-//                 <p className="font-semibold text-[#4a1f12]">Lawyers</p>
-//                 <p className="text-gray-600 text-sm">
-//                   Legal practitioners receiving and managing cases
-//                 </p>
-//               </div>
-//             </li>
-//             <li className="flex items-start gap-3">
-//               <span className="text-[#8a3a25] text-xl">🏛️</span>
-//               <div>
-//                 <p className="font-semibold text-[#4a1f12]">LSK</p>
-//                 <p className="text-gray-600 text-sm">
-//                   Law Society of Kenya — oversight and administration
-//                 </p>
-//               </div>
-//             </li>
-//           </ul>
-//         </div>
-//       </div>
-
-//       <div className="mt-16 grid md:grid-cols-3 gap-6">
-//         {[
-//           { title: "3-Tier", subtitle: "Architecture" },
-//           { title: "API-Driven", subtitle: "Integration" },
-//           { title: "AI-Enhanced", subtitle: "Processing" },
-//         ].map((item, idx) => (
-//           <div
-//             key={idx}
-//             className="flex flex-col items-center justify-center bg-gradient-to-r from-[#5b2015] to-[#8a3a25] text-white rounded-2xl p-8 text-center shadow-md"
-//           >
-//             <h3 className="text-3xl font-bold mb-1">{item.title}</h3>
-//             <p className="text-gray-200 text-sm">{item.subtitle}</p>
-//           </div>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }

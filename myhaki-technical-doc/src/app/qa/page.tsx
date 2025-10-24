@@ -8,7 +8,6 @@ export default function Page() {
 <section id="testing-strategy" className="py-20 bg-white">
     <div className="max-w-6xl mx-auto px-6 md:px-16 text-center">
         
-        {/* Section Header */}
         <div className="mb-12">
             <h2 className="text-3xl font-bold text-gray-900">
                 Testing Strategy
@@ -18,10 +17,8 @@ export default function Page() {
             </p>
         </div>
 
-        {/* 1. Unit Testing & Integration Testing (2 Columns) */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
             
-            {/* Unit Testing Card */}
             <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 h-full text-left">
                 <div className="flex items-center text-blue-600 mb-6">
                     <div className="w-12 h-12 p-3 rounded-xl flex items-center justify-center bg-blue-100 mr-3">
@@ -47,7 +44,6 @@ export default function Page() {
                     </ul>
                 </ul>
                 
-                {/* Code Block */}
                 <pre className="mt-6 p-3 rounded-lg bg-gray-50 text-xs overflow-x-auto font-mono border border-gray-200">
                     <code className="text-gray-700">
                         <span className="text-gray-500"># Run unit tests</span><br />
@@ -57,7 +53,6 @@ export default function Page() {
                 </pre>
             </div>
 
-            {/* Integration Testing Card */}
             <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100 h-full text-left">
                 <div className="flex items-center text-green-600 mb-6">
                     <div className="w-12 h-12 p-3 rounded-xl flex items-center justify-center bg-green-100 mr-3">
@@ -83,7 +78,6 @@ export default function Page() {
                     </ul>
                 </ul>
                 
-                {/* Code Block */}
                 <pre className="mt-6 p-3 rounded-lg bg-gray-50 text-xs overflow-x-auto font-mono border border-gray-200">
                     <code className="text-gray-700">
                         <span className="text-gray-500"># Run integration tests</span><br />
@@ -94,13 +88,11 @@ export default function Page() {
             </div>
         </div>
 
-        {/* 2. AI Model Validation (3 Columns) */}
         <h3 className="text-2xl font-bold text-gray-900 mb-8">
             AI Model Validation
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
             
-            {/* Performance Metrics Card */}
             <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100 h-full text-left">
                 <div className="flex items-center text-purple-600 mb-4">
                     <BarChart size={20} className="mr-2" />
@@ -114,7 +106,6 @@ export default function Page() {
                 </ul>
             </div>
 
-            {/* Data Validation Card */}
             <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100 h-full text-left">
                 <div className="flex items-center text-blue-600 mb-4">
                     <HardDrive size={20} className="mr-2" />
@@ -128,7 +119,6 @@ export default function Page() {
                 </ul>
             </div>
 
-            {/* Safety Testing Card */}
             <div className="bg-white rounded-2xl shadow-xl p-6 border border-gray-100 h-full text-left">
                 <div className="flex items-center text-green-600 mb-4">
                     <Shield size={20} className="mr-2" />
@@ -143,7 +133,6 @@ export default function Page() {
             </div>
         </div>
 
-        {/* 3. Test Automation Pipeline (Dark Block) */}
         <div className="
             bg-gray-900
             rounded-2xl shadow-2xl p-8 text-white
@@ -154,7 +143,6 @@ export default function Page() {
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 text-left">
                 
-                {/* CI/CD Integration */}
                 <div>
                     <h4 className="text-xl font-semibold mb-3 text-gray-200">
                         CI/CD Integration
@@ -183,8 +171,6 @@ export default function Page() {
                         </li>
                     </ul>
                 </div>
-
-                {/* Test Configuration */}
                 <div>
                     <h4 className="text-xl font-semibold mb-3 text-gray-200">
                         Test Configuration
